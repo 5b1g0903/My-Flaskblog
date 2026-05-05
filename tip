@@ -1,0 +1,19 @@
+1. 每天啟動的三步驟
+請依照順序在你的 MacBook Air 上執行：
+
+第一步：啟動 PHP (視窗 A)
+打開終端機 (Terminal)，進入專案資料夾並啟動：
+
+Bash
+
+cd /Users/wuzhongming/My\ Flaskblog 
+php -S 0.0.0.0:8000
+第二步：啟動 ngrok (視窗 B)
+按下 Cmd + T 開新分頁，啟動隧道：
+
+Bash
+
+ngrok http 8000
+第三步：手機更新網址
+注意： 如果你是使用免費版的 ngrok，每次重開它都會給你一個全新的網址。請看視窗 B 顯示的 Forwarding 網址
+（例如 [https://xxxx.ngrok-free.app](https://xxxx.ngrok-free.app)），手機要改連這個新網址。

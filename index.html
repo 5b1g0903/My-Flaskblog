@@ -3,97 +3,96 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Smart Planner | 智慧課程規劃系統</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPlanner | 智慧課程規劃系統</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <div class="app-container">
-        <!-- 側邊欄：在手機上會自動縮窄 -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <i class="fas fa-microchip"></i>
-                <span class="nav-text">Smart Planner</span>
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div><span class="nav-text">Smart
+                    Planner</span>
             </div>
             <nav class="sidebar-nav">
-                <a href="#" class="active">
-                    <i class="fas fa-home"></i>
-                    <span class="nav-text">控制台</span>
-                </a>
+                <a href="index.html"><i class="fas fa-th-large"></i><span class="nav-text">課程規劃</span></a>
+                <a href="map.html" class="active"><i class="fas fa-calendar-check"></i><span
+                        class="nav-text">待完成項目</span></a>
+                <a href="threshold.html"><i class="fas fa-user-graduate"></i><span class="nav-text">畢業門檻</span></a>
             </nav>
         </aside>
-
         <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h2>課程規劃</h2>
+                    <p>歡迎回來，<span id="user-name" contenteditable="true" onblur="saveName()"></span> 同學</p>
+                </div>
+            </header>
 
             <div class="content-wrapper">
-                <!-- 匯入區塊 -->
-                <section class="card">
-                    <div class="card-header">
-                        <h3><i class="fas fa-file-import"></i> 匯入檔案</h3>
-                    </div>
-                    <div class="upload-area">
-                        <div style="margin-bottom: 20px;">
-                            <label for="courseFile" class="btn-primary"
-                                style="background-color: #6c757d; cursor: pointer; display: inline-block;">
-                                <i class="fas fa-search"></i> 選取檔案
-                            </label>
-                            <input type="file" id="courseFile" accept=".xlsx" onchange="updateFileName()"
-                                style="display: none;">
+                <div class="main-grid" style="display: grid; grid-template-columns: 1fr 350px; gap: 20px;">
+                    <div class="left-col">
+                        <!-- 檔案匯入 -->
+                        <section class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-cloud-upload-alt"></i> 數據匯入中心</h3>
+                            </div>
+                            <div class="upload-zone">
+                                <label for="courseFile" class="file-label">
+                                    <i class="fas fa-file-excel"></i>
+                                    <span>點擊選取 Excel 檔案</span>
+                                </label>
+                                <input type="file" id="courseFile" accept=".xlsx" onchange="updateFileName()"
+                                    style="display:none">
+                                <p id="file-name-display"
+                                    style="margin-top:10px; color:var(--success); font-weight:600;"></p>
+                                <button onclick="handleFileUpload()" class="btn-primary"
+                                    id="analyze-btn">啟動智慧分析</button>
+                            </div>
+                        </section>
+                        <!-- 統計看板 -->
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <div class="stat-data"><span class="stat-label">應修學分</span><span id="total-credits"
+                                        class="stat-value">0</span></div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-data"><span class="stat-label">已獲學分</span><span id="earned-credits"
+                                        class="stat-value">0</span></div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-data"><span class="stat-label">剩餘挑戰</span><span id="remaining-credits"
+                                        class="stat-value">0</span></div>
+                            </div>
                         </div>
-                        <button onclick="handleFileUpload()" class="btn-primary">
-                            <i class="fas fa-play"></i> 開始分析
-                        </button>
-                        <p id="file-name-display"></p>
-                        <div id="file-info"></div>
                     </div>
-                </section>
 
-                <!-- 統計看板：手機版會自動換行 -->
-                <div class="dashboard-stats">
-                    <div class="stat-card">
-                        <span class="stat-label">應修總學分</span>
-                        <span id="total-credits" class="stat-value">0</span>
-                    </div>
-                    <div class="stat-card highlight">
-                        <span class="stat-label">已修學分</span>
-                        <span id="earned-credits" class="stat-value">0</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-label">剩餘學分</span>
-                        <span id="remaining-credits" class="stat-value">0</span>
+                    <div class="right-col">
+                        <!-- 圖表區塊 -->
+                        <section class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-pie"></i> 進度分析</h3>
+                            </div>
+                            <canvas id="creditChart"></canvas>
+                            <div class="progress-info" style="margin-top:15px;">
+                                <span id="progress-text" style="font-weight:700; color:var(--primary);">已完成 0%</span>
+                            </div>
+                        </section>
                     </div>
                 </div>
 
-                <!-- 篩選器 -->
-                <section class="card filter-card">
-                    <div class="filter-inputs">
-                        <select id="yearSelect" onchange="filterAndRender()">
-                            <option value="all">全部年級</option>
-                            <option value="1">一年級</option>
-                            <option value="2">二年級</option>
-                            <option value="3">三年級</option>
-                            <option value="4">四年級</option>
-                            <option value="5">五年級</option>
-                        </select>
-                        <select id="semSelect" onchange="filterAndRender()">
-                            <option value="all">全部學期</option>
-                            <option value="上學期">上學期</option>
-                            <option value="下學期">下學期</option>
-                        </select>
-                    </div>
-                </section>
-
-                <!-- 課程列表：增加 table-responsive 容器防止表格擠壓 -->
-                <section class="card table-card" id="course-display" style="display:none;">
+                <!-- 課程列表 -->
+                <section class="card table-card" id="course-display" style="display:none; margin-top: 20px;">
                     <div class="table-responsive">
                         <table>
                             <thead>
                                 <tr>
                                     <th>狀態</th>
                                     <th>學期</th>
-                                    <th>性質</th>
+                                    <th>類別</th>
                                     <th>課程名稱</th>
                                     <th>學分</th>
                                 </tr>
@@ -105,6 +104,7 @@
             </div>
         </main>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
 </body>
 

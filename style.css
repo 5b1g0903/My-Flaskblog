@@ -1,169 +1,352 @@
 :root {
-    --primary: #4e73df;
-    --dark: #2c3e50;
-    --border: #e3e6f0;
+    --primary: #4361ee;
+    --success: #2ecc71;
+    --dark: #0f172a;
+    --sidebar-bg: #1e293b;
+    --bg-main: #f1f5f9;
+    --white: #ffffff;
+    --text-muted: #64748b;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background: #f8f9fc;
     margin: 0;
+    background: var(--bg-main);
+    color: var(--dark);
 }
 
 .app-container {
     display: flex;
     min-height: 100vh;
-    width: 100%;
 }
 
-/* 側邊欄基礎 */
+/* 側邊欄 */
 .sidebar {
-    width: 220px;
-    background: var(--dark);
+    width: 260px;
+    background: var(--sidebar-bg);
     color: white;
-    padding: 20px;
-    transition: 0.3s;
+    padding: 2rem 1.5rem;
     flex-shrink: 0;
 }
 
-.main-content {
-    flex: 1;
-    padding: 20px;
-    width: 100%;
-    min-width: 0;
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3rem;
+    font-size: 1.2rem;
+    font-weight: 700;
 }
 
-/* 統計看板 */
-.dashboard-stats {
+.logo-icon {
+    background: var(--primary);
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
     display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.sidebar-nav a.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* 主內容與頂部 */
+.main-content {
+    flex: 1;
+    padding: 2rem 3rem;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-title h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* 姓名編輯樣式 */
+#user-name {
+    color: var(--primary);
+    font-weight: 700;
+    border-bottom: 2px dashed #cbd5e1;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: 0.3s;
+}
+
+#user-name:hover {
+    background: rgba(67, 97, 238, 0.05);
+    border-bottom-color: var(--primary);
+}
+
+/* 卡片與統計 */
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
 }
 
 .stat-card {
-    flex: 1;
-    min-width: 140px;
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    text-align: center;
-    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow);
 }
 
-.stat-card.highlight {
-    border-top: 4px solid #2ecc71;
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon.blue {
+    background: #e0e7ff;
+    color: #4361ee;
+}
+
+.stat-icon.green {
+    background: #dcfce7;
+    color: #22c55e;
+}
+
+.stat-icon.orange {
+    background: #ffedd5;
+    color: #f59e0b;
 }
 
 .stat-value {
-    font-size: 1.5rem;
-    font-weight: bold;
     display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
 }
 
-/* 表格與卡片 */
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    margin-bottom: 20px;
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+/* 進度條 */
+.progress-bar-bg {
+    background: #e2e8f0;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 450px;
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4361ee, #2ecc71);
+    width: 0%;
+    transition: width 0.6s ease;
 }
 
-th,
-td {
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    font-size: 0.9rem;
-}
-
-/* 勾選效果 */
-tr.completed {
-    background: #f1f3f5;
-    color: #adb5bd;
-}
-
-tr.completed td {
-    text-decoration: line-through;
-}
-
-.badge-sem {
-    background: #eef2f7;
-    padding: 3px 8px;
-    border-radius: 4px;
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
     color: var(--primary);
-    font-size: 0.8rem;
-    white-space: nowrap;
 }
 
-.tag-type {
-    background: #fdf2f2;
-    color: #e74c3c;
-    padding: 2px 10px;
+/* 按鈕與上傳 */
+.upload-zone {
+    border: 2px dashed #cbd5e1;
     border-radius: 12px;
-    font-size: 0.8rem;
-}
-
-/* 手機版 RWD 調整 */
-@media (max-width: 768px) {
-    .sidebar {
-        width: 60px;
-        padding: 20px 10px;
-    }
-
-    .nav-text {
-        display: none;
-    }
-
-    /* 手機版隱藏文字，只留圖示 */
-    .sidebar-header {
-        justify-content: center;
-    }
-
-    .sidebar-nav a {
-        text-align: center;
-    }
-
-    .dashboard-stats {
-        flex-direction: column;
-    }
-
-    /* 卡片改為垂直排列 */
-    .main-content {
-        padding: 15px 10px;
-    }
-
-    .btn-primary {
-        width: 100%;
-        margin-bottom: 10px;
-    }
-
-    /* 按鈕變寬方便點擊 */
+    padding: 1.5rem;
+    text-align: center;
 }
 
 .btn-primary {
     background: var(--primary);
     color: white;
     border: none;
-    padding: 12px 24px;
-    border-radius: 5px;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: bold;
+    margin-top: 1rem;
 }
 
-#courseFile {
-    display: none !important;
+/* 表格 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 12px;
+    color: var(--text-muted);
+    border-bottom: 1px solid #f1f5f9;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.is-completed {
+    background-color: #f8fafc;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+
+.badge-count {
+    background: var(--primary);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.todo-item {
+    transition: 0.2s;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.todo-item:hover {
+    background-color: #f8fafc !important;
+}
+
+.priority-tag {
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* 讓手機版佈局變垂直 */
+@media (max-width: 768px) {
+    .todo-layout {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.reminder-item {
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.reminder-item:hover {
+    transform: translateX(5px);
+}
+
+.add-reminder-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* 側邊欄導航基礎樣式 */
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #94a3b8;
+    /* 預設灰字 */
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    /* 增加平滑變色效果 */
+}
+
+/* 滑鼠移上去的顏色 */
+.sidebar-nav a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+/* 重點：當按鈕被點擊/選中時的顏色 */
+.sidebar-nav a.active {
+    background: var(--primary);
+    /* 使用你定義的藍色 */
+    color: #ffffff !important;
+    /* 字變白色 */
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    /* 增加發光感 */
+}
+
+/* 讓圖標也跟著變色 */
+.sidebar-nav a.active i {
+    color: #ffffff;
+}
+
+.sidebar-nav a.active {
+    position: relative;
+    background: rgba(67, 97, 238, 0.15);
+    /* 改用淡淡的背景 */
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* 在左側加一條藍線 */
+.sidebar-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    /* 根據你的 padding 調整 */
+    top: 20%;
+    height: 60%;
+    width: 4px;
+    background: var(--primary);
+    border-radius: 0 4px 4px 0;
+}
+/* 側邊欄選中變色 */
+.sidebar-nav a.active {
+    background: var(--primary) !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+/* 門檻項目滑過效果 */
+.threshold-item {
+    transition: background 0.2s;
+    border-radius: 8px;
+}
+
+.threshold-item:hover {
+    background-color: #f8fafc;
+}
+
+/* 刪除按鈕微動效 */
+.threshold-item button:hover {
+    transform: scale(1.2);
 }

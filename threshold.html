@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPlanner | 畢業門檻</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div><span class="nav-text">Smart
+                    Planner</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html"><i class="fas fa-th-large"></i><span class="nav-text">課程規劃</span></a>
+                <a href="map.html" class="active"><i class="fas fa-calendar-check"></i><span
+                        class="nav-text">待完成項目</span></a>
+                <a href="threshold.html"><i class="fas fa-user-graduate"></i><span class="nav-text">畢業門檻</span></a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h2>畢業門檻自主檢核</h2>
+                    <p>你好，<span id="user-name" contenteditable="true" onblur="saveName()"></span></p>
+                </div>
+            </header>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-data"><span class="stat-label">門檻達成率</span><span id="threshold-percent"
+                            class="stat-value">0%</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-data"><span class="stat-label">待完成～</span><span id="pending-count"
+                            class="stat-value">0</span></div>
+                </div>
+            </div>
+            <section class="card" style="margin-top:20px;">
+                <div class="card-header">
+                    <h3><i class="fas fa-tasks"></i> 個人門檻檢核</h3>
+                </div>
+
+                <!-- 門檻清單容器 -->
+                <div id="threshold-list" class="threshold-container">
+                    <!-- JS 會在這裡產生內容 -->
+                </div>
+
+                <!-- 新增項目區 -->
+                <div class="add-threshold-group"
+                    style="display: flex; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                    <input type="text" id="new-threshold-input" placeholder="新增門檻 (如: 多益 550)"
+                        style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                    <button onclick="addCustomThreshold()" class="btn-primary" style="margin: 0;">新增</button>
+                </div>
+            </section>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
