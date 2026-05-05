@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Smart Planner | 智慧課程規劃系統</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,48 +11,46 @@
 
 <body>
     <div class="app-container">
+        <!-- 側邊欄：在手機上會自動縮窄 -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <i class="fas fa-microchip"></i>
-                <span>Smart Planner</span>
+                <span class="nav-text">Smart Planner</span>
             </div>
             <nav class="sidebar-nav">
-                <a href="#" class="active"><i class="fas fa-home"></i> 控制台</a>
+                <a href="#" class="active">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-text">控制台</span>
+                </a>
             </nav>
         </aside>
 
         <main class="main-content">
-            <header class="top-bar">
-            </header>
 
             <div class="content-wrapper">
-                <!-- 檔案上傳區 -->
+                <!-- 匯入區塊 -->
                 <section class="card">
                     <div class="card-header">
                         <h3><i class="fas fa-file-import"></i> 匯入檔案</h3>
                     </div>
-                    <div class="upload-area" style="padding: 30px; text-align: center;">
+                    <div class="upload-area">
                         <div style="margin-bottom: 20px;">
-                            <!-- 隱藏原始 input，改用 label 觸發[cite: 4] -->
                             <label for="courseFile" class="btn-primary"
-                                style="background-color: #6c757d; cursor: pointer;">
+                                style="background-color: #6c757d; cursor: pointer; display: inline-block;">
                                 <i class="fas fa-search"></i> 選取檔案
                             </label>
                             <input type="file" id="courseFile" accept=".xlsx" onchange="updateFileName()"
                                 style="display: none;">
                         </div>
-
                         <button onclick="handleFileUpload()" class="btn-primary">
-                            <i class="fas fa-play"></i> 開始分析檔案
+                            <i class="fas fa-play"></i> 開始分析
                         </button>
-
-                        <!-- 檔名只在這裡顯示[cite: 6] -->
-                        <p id="file-name-display" style="margin-top: 15px; color: #4e73df; font-weight: bold;"></p>
-                        <div id="file-info" style="margin-top: 10px;"></div>
+                        <p id="file-name-display"></p>
+                        <div id="file-info"></div>
                     </div>
                 </section>
 
-                <!-- 學分統計看板[cite: 4] -->
+                <!-- 統計看板：手機版會自動換行 -->
                 <div class="dashboard-stats">
                     <div class="stat-card">
                         <span class="stat-label">應修總學分</span>
@@ -87,20 +85,22 @@
                     </div>
                 </section>
 
-                <!-- 表格區域[cite: 4] -->
+                <!-- 課程列表：增加 table-responsive 容器防止表格擠壓 -->
                 <section class="card table-card" id="course-display" style="display:none;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>狀態</th>
-                                <th>學期</th>
-                                <th>性質</th>
-                                <th>課程名稱</th>
-                                <th>學分</th>
-                            </tr>
-                        </thead>
-                        <tbody id="courseBody"></tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>狀態</th>
+                                    <th>學期</th>
+                                    <th>性質</th>
+                                    <th>課程名稱</th>
+                                    <th>學分</th>
+                                </tr>
+                            </thead>
+                            <tbody id="courseBody"></tbody>
+                        </table>
+                    </div>
                 </section>
             </div>
         </main>

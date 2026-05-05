@@ -13,36 +13,37 @@ body {
 .app-container {
     display: flex;
     min-height: 100vh;
+    width: 100%;
 }
 
+/* 側邊欄基礎 */
 .sidebar {
     width: 220px;
     background: var(--dark);
     color: white;
     padding: 20px;
+    transition: 0.3s;
+    flex-shrink: 0;
 }
 
 .main-content {
     flex: 1;
     padding: 20px;
+    width: 100%;
+    min-width: 0;
 }
 
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    margin-bottom: 20px;
-}
-
+/* 統計看板 */
 .dashboard-stats {
     display: flex;
-    gap: 20px;
+    gap: 15px;
     margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .stat-card {
     flex: 1;
+    min-width: 140px;
     background: white;
     padding: 15px;
     border-radius: 8px;
@@ -55,23 +56,41 @@ body {
 }
 
 .stat-value {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     font-weight: bold;
     display: block;
+}
+
+/* 表格與卡片 */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 450px;
 }
 
 th,
 td {
-    padding: 12px;
+    padding: 12px 10px;
     border-bottom: 1px solid var(--border);
     text-align: left;
+    font-size: 0.9rem;
 }
 
+/* 勾選效果 */
 tr.completed {
     background: #f1f3f5;
     color: #adb5bd;
@@ -83,10 +102,11 @@ tr.completed td {
 
 .badge-sem {
     background: #eef2f7;
-    padding: 4px 8px;
+    padding: 3px 8px;
     border-radius: 4px;
     color: var(--primary);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
 }
 
 .tag-type {
@@ -97,6 +117,43 @@ tr.completed td {
     font-size: 0.8rem;
 }
 
+/* 手機版 RWD 調整 */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        padding: 20px 10px;
+    }
+
+    .nav-text {
+        display: none;
+    }
+
+    /* 手機版隱藏文字，只留圖示 */
+    .sidebar-header {
+        justify-content: center;
+    }
+
+    .sidebar-nav a {
+        text-align: center;
+    }
+
+    .dashboard-stats {
+        flex-direction: column;
+    }
+
+    /* 卡片改為垂直排列 */
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .btn-primary {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* 按鈕變寬方便點擊 */
+}
+
 .btn-primary {
     background: var(--primary);
     color: white;
@@ -105,10 +162,8 @@ tr.completed td {
     border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
-    display: inline-block;
 }
 
-/* 徹底隱藏原始檔案選擇器的文字[cite: 4] */
 #courseFile {
     display: none !important;
 }
