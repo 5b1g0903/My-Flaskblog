@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartPlanner | 學習記事本</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,47 +14,49 @@
     <div class="app-container">
         <aside class="sidebar">
             <div class="sidebar-header">
-                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div><span class="nav-text">Smart
-                    Planner</span>
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <span class="nav-text">Smart Planner</span>
             </div>
-            <nav class="sidebar-nav">
-                <a href="index.html"><i class="fas fa-th-large"></i><span class="nav-text">課程規劃</span></a>
-                <a href="map.html" class="active"><i class="fas fa-calendar-check"></i><span
-                        class="nav-text">待完成項目</span></a>
-                <a href="threshold.html"><i class="fas fa-user-graduate"></i><span class="nav-text">畢業門檻</span></a>
+            <nav class="sidebar-nav" style="margin-top: 2rem;">
+                <a href="index.html"><i class="fas fa-th-large"></i><span>課程規劃</span></a>
+                <a href="map.html" class="active"><i class="fas fa-calendar-check"></i><span>待完成項目</span></a>
+                <a href="threshold.html"><i class="fas fa-user-graduate"></i><span>畢業門檻</span></a>
             </nav>
         </aside>
         <main class="main-content">
             <header class="top-bar">
                 <div class="page-title">
-                    <h2>學習待辦與記事本</h2>
-                    <p>你好，<span id="user-name" contenteditable="true" onblur="saveName()"></span></p>
+                    <h2 style="font-weight: 800; color: var(--text-main);">學習待辦與記事本</h2>
+                    <p style="color: var(--text-muted);">你好，<span id="user-name" contenteditable="true"
+                            onblur="saveName()"
+                            style="color: var(--primary); font-weight: 700; cursor: pointer;">kiki</span> ✨</p>
                 </div>
                 <div id="current-date" style="font-weight: 700; color: var(--primary);"></div>
             </header>
             <div class="todo-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
                 <section class="card">
                     <div class="card-header">
-                        <h3><i class="fas fa-list-ul"></i> 任務清單</h3>
+                        <h3><i class="fas fa-list-ul" style="color: var(--primary);"></i> 任務清單</h3>
                     </div>
                     <div style="display:flex; gap:10px; margin:20px 0;">
                         <input type="text" id="todo-input" placeholder="新增學習任務..."
-                            style="flex:1; padding:10px; border-radius:8px; border:1px solid #ddd;">
-                        <button onclick="addTodo()" class="btn-primary" style="margin:0;">新增</button>
+                            style="flex:1; padding:10px; border-radius:12px; border:1px solid var(--primary-light);">
+                        <button onclick="addTodo()" class="btn-primary" style="margin:0;">新增任務</button>
                     </div>
                     <div id="todo-list"></div>
                 </section>
                 <aside>
                     <section class="card">
                         <div class="card-header">
-                            <h3><i class="fas fa-bell"></i> 近期提醒</h3>
+                            <h3><i class="fas fa-bell" style="color: var(--accent-purple);"></i> 近期提醒</h3>
                         </div>
-                        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:20px;">
+                        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
                             <input type="date" id="reminder-date"
-                                style="padding:8px; border-radius:6px; border:1px solid #ddd;">
+                                style="padding:10px; border-radius:10px; border:1px solid var(--primary-light);">
                             <input type="text" id="reminder-text" placeholder="提醒內容"
-                                style="padding:8px; border-radius:6px; border:1px solid #ddd;">
-                            <button onclick="addReminder()" class="btn-primary" style="margin:0;">加入提醒</button>
+                                style="padding:10px; border-radius:10px; border:1px solid var(--primary-light);">
+                            <button onclick="addReminder()" class="btn-primary"
+                                style="margin:0; width: 100%;">加入提醒</button>
                         </div>
                         <div id="reminder-list"></div>
                     </section>
