@@ -3,7 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartPlanner | 畢業門檻</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -17,48 +16,50 @@
                 <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
                 <span class="nav-text">Smart Planner</span>
             </div>
-            <nav class="sidebar-nav" style="margin-top: 2rem;">
+            <nav class="sidebar-nav">
                 <a href="index.html"><i class="fas fa-th-large"></i><span>課程規劃</span></a>
                 <a href="map.html"><i class="fas fa-calendar-check"></i><span>待完成項目</span></a>
                 <a href="threshold.html" class="active"><i class="fas fa-user-graduate"></i><span>畢業門檻</span></a>
             </nav>
         </aside>
+
         <main class="main-content">
-            <header class="top-bar">
+            <header class="top-bar" style="margin-bottom: 2rem;">
                 <div class="page-title">
-                    <h2 style="font-weight: 800; color: var(--text-main);">畢業門檻自主檢核</h2>
-                    <p style="color: var(--text-muted);">你好，<span id="user-name" contenteditable="true"
-                            onblur="saveName()"
-                            style="color: var(--primary); font-weight: 700; cursor: pointer;">kiki</span> ✨</p>
+                    <h2 style="font-weight: 800;">畢業門檻追蹤</h2>
+                    <p>掌握每一個畢業必備條件 🎓</p>
                 </div>
             </header>
-            <div class="dashboard-stats">
-                <div class="stat-card">
-                    <span class="stat-label">門檻達成率</span>
-                    <span id="threshold-percent" class="stat-value">0%</span>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                <div class="stat-card" style="background: var(--primary-gradient); color: white;">
+                    <span style="font-size: 1.2rem; font-weight: 600; opacity: 0.9;">門檻達成率</span>
+                    <span id="threshold-percent"
+                        style="font-size: 3.5rem; font-weight: 800; display: block; color: white;">0%</span>
                 </div>
-                <div class="stat-card" style="background: var(--primary-light);">
+                <div class="stat-card">
                     <span class="stat-label">待完成項目</span>
                     <span id="pending-count" class="stat-value">0</span>
                 </div>
             </div>
-            <section class="card" style="margin-top:30px;">
-                <div class="card-header">
-                    <h3 style="color: var(--text-main);"><i class="fas fa-tasks" style="color: var(--primary);"></i>
-                        個人門檻檢核</h3>
+
+            <section class="card">
+                <div class="card-header" style="margin-bottom: 20px;">
+                    <h3>審查項目清單</h3>
                 </div>
-                <div id="threshold-list" class="threshold-container">
-                    <!-- JS 會在此動態產生門檻項目 -->
-                </div>
-                <div class="add-threshold-group"
-                    style="display: flex; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--primary-light);">
-                    <input type="text" id="new-threshold-input" placeholder="新增門檻 (如: 多益 550)"
-                        style="flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--primary-light);">
-                    <button onclick="addCustomThreshold()" class="btn-primary" style="margin: 0;">新增門檻</button>
+
+                <div id="threshold-list" style="margin-bottom: 25px;"></div>
+
+                <div style="display:flex; gap:10px; padding-top: 20px; border-top: 2px dashed var(--primary-light);">
+                    <input type="text" id="new-threshold-input" placeholder="新增自訂門檻 (例如: 體適能檢測通過)..."
+                        style="flex:1; padding:15px 20px; border-radius:15px; border:2px solid var(--primary-light); font-size:1rem; outline:none;">
+                    <button onclick="addCustomThreshold()" class="btn-primary" style="padding: 0 30px;"><i
+                            class="fas fa-plus"></i> 新增門檻</button>
                 </div>
             </section>
         </main>
     </div>
+
     <script src="script.js"></script>
 </body>
 
